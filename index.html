@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Economics Cartoon of the Day — one student cartoon each day (Hong Kong time)." />
+  <title>Economics Cartoon of the Day</title>
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --text: #1a2332;
+      --muted: #5a6577;
+      --accent: #0d7377;
+      --accent-hover: #095c5f;
+      --accent-soft: #e6f3f3;
+      --border: #d8e2e0;
+      --shadow: 0 4px 20px rgba(26, 35, 50, 0.08);
+      --radius: 16px;
+      --max: 36rem;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: var(--font);
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .page {
+      width: min(100% - 2rem, var(--max));
+      margin: 0 auto;
+      padding: 1.75rem 0 3rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    header h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.5rem, 5.5vw, 1.875rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .today-date {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    .preview-banner {
+      display: none;
+      margin: 0 0 1rem;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .preview-banner.is-visible {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-media-wrap {
+      position: relative;
+      background: #eef2f1;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-media-wrap img,
+    .card-media-wrap object,
+    .card-media-wrap iframe {
+      display: block;
+      width: 100%;
+      border: 0;
+      vertical-align: middle;
+    }
+
+    .card-media-wrap img {
+      height: auto;
+    }
+
+    /* Tall enough to read a one-page cartoon PDF on phones */
+    .card-media-wrap .pdf-frame {
+      height: min(75vh, 720px);
+      min-height: 420px;
+      background: #fff;
+    }
+
+    .pdf-actions {
+      display: flex;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: var(--accent-soft);
+      border-top: 1px solid var(--border);
+    }
+
+    .pdf-actions a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      min-height: 2.75rem;
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .pdf-actions a:hover {
+      background: var(--accent-hover);
+    }
+
+    .pdf-actions a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .media-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      min-height: 280px;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      background: #e8eceb;
+      color: var(--text);
+    }
+
+    .media-fallback p {
+      margin: 0;
+      max-width: 22rem;
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+
+    .media-fallback a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem;
+      padding: 0.6rem 1.25rem;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .card-body {
+      padding: 1.25rem 1.35rem 1.5rem;
+    }
+
+    .card-body h2 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.25rem, 4.5vw, 1.4rem);
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+    }
+
+    .meta {
+      margin: 0 0 1rem;
+      font-size: 0.9375rem;
+      color: var(--muted);
+    }
+
+    .meta .class-name {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .description {
+      margin: 0;
+      color: var(--text);
+    }
+
+    .controls {
+      margin-top: 1.75rem;
+      padding: 1.25rem 1.15rem;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      text-align: center;
+    }
+
+    .controls-label {
+      margin: 0 0 0.35rem;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .controls-hint {
+      margin: 0 0 1rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    button {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 3rem;
+      padding: 0.75rem 1.25rem;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent-soft);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    footer {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+
+    @media (min-width: 480px) {
+      .btn-row {
+        flex-direction: row;
+      }
+
+      .btn-row button {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Economics Cartoon of the Day</h1>
+      <p class="today-date" id="today-date" aria-live="polite"></p>
+    </header>
+
+    <main>
+      <p class="preview-banner" id="preview-banner" role="status" aria-live="polite">
+        Preview
+      </p>
+
+      <article class="card" id="cartoon-card" aria-labelledby="cartoon-title">
+        <div class="card-media-wrap" id="cartoon-media" aria-live="polite"></div>
+        <div class="card-body">
+          <h2 id="cartoon-title"></h2>
+          <p class="meta">
+            <span class="class-name" id="cartoon-class"></span>
+            ·
+            <span id="cartoon-student"></span>
+          </p>
+          <p class="description" id="cartoon-description"></p>
+        </div>
+      </article>
+
+      <section class="controls" aria-label="Preview and testing">
+        <p class="controls-label">Preview / testing</p>
+        <p class="controls-hint">
+          Cycle through cartoons without changing the page URL. Visitors scanning the NFC chip always see today’s pick unless they use these buttons.
+        </p>
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="btn-preview-next">
+            Preview next cartoon
+          </button>
+          <button type="button" class="btn-secondary" id="btn-show-today" disabled>
+            Show today’s cartoon
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Featured cartoon updates daily at midnight, Hong Kong time.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         TEACHER: Replace / extend the CARTOONS array below with real student work.
+         Each entry needs:
+           - title       (string)  — cartoon title
+           - student     (string)  — student name
+           - className   (string)  — class / period (e.g. "10A" or "Econ Period 3")
+           - image       (string)  — relative path to the file, e.g.
+                                     "cartoons/10A_5.jpg" or "9ABC-Kennith/9A 01.png"
+                                     Prefer JPG/PNG so phones show the full cartoon inline;
+                                     PDF paths still work via an embedded viewer + open link
+           - description (string)  — 1–2 sentences on the economic concept
+           - date        (string, optional) — for your records only; NOT shown on page
+         ======================================================================== */
+      var CARTOONS = [
+        {
+          title: "Workforce, Productivity, and GDP",
+          student: "Student 5",
+          className: "10A",
+          image: "cartoons/10A_5.jpg",
+          description:
+            "A consultant shows that a larger working population raises GDP, but higher labor productivity is the real driver of strong growth and a better living standard.",
+          date: "2026-03-01",
+        },
+        {
+          title: "Private vs Public Limited Companies",
+          student: "Student 11",
+          className: "10A",
+          image: "cartoons/10A_11.jpg",
+          description:
+            "Having 30 owners does not mean a firm must be private. Public limited companies can have any number of owners and raise capital by listing shares on the stock market.",
+          date: "2026-03-02",
+        },
+        {
+          title: "Relative Price at the Fruit Market",
+          student: "Student 23",
+          className: "10B",
+          image: "cartoons/10B_23.jpg",
+          description:
+            "When the same fixed shipping fee is added to expensive and cheap apples, the premium apple becomes relatively cheaper, so buyers shift toward it.",
+          date: "2026-03-03",
+        },
+        {
+          title: "The Law of Demand",
+          student: "Student 2",
+          className: "10C",
+          image: "cartoons/10C_02.jpg",
+          description:
+            "A laptop price hike at an electronics store drives customers away. The cartoon shows a movement along the demand curve: higher price, lower quantity demanded.",
+          date: "2026-03-04",
+        },
+        {
+          title: "Subsidy and Efficiency Loss",
+          student: "Student 4",
+          className: "10C",
+          image: "cartoons/10C_04.jpg",
+          description:
+            "A government electronics subsidy lowers price and boosts sales, but pushing output past the efficient quantity creates a deadweight (efficiency) loss.",
+          date: "2026-03-05",
+        },
+        {
+          title: "Indirect Tax on Producers",
+          student: "Student 20",
+          className: "10C",
+          image: "cartoons/10C_20.jpg",
+          description:
+            "A new tax on orange producers shifts supply left and raises market price. How much producers versus consumers pay depends on the elasticities of supply and demand.",
+          date: "2026-03-06",
+        },
+        {
+          title: "Black Friday and Quantity Demanded",
+          student: "Student 21",
+          className: "10C",
+          image: "cartoons/10C_21.jpg",
+          description:
+            "A Black Friday TV sale cuts prices and empties shelves. When price falls, quantity demanded rises sharply along the demand curve.",
+          date: "2026-03-07",
+        },
+      ];
+
+      var FALLBACK_IMAGE =
+        "data:image/svg+xml," +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">' +
+            '<rect width="640" height="400" fill="#e8eceb"/>' +
+            '<rect x="48" y="48" width="544" height="304" rx="14" fill="#fff" stroke="#9aa5a4" stroke-width="2" stroke-dasharray="8 6"/>' +
+            '<text x="320" y="190" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="600" fill="#1a2332">Cartoon unavailable</text>' +
+            '<text x="320" y="230" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" fill="#5a6577">Check that the file path is correct</text>' +
+          "</svg>"
+        );
+
+      var previewIndex = null;
+      var elDate = document.getElementById("today-date");
+      var elBanner = document.getElementById("preview-banner");
+      var elMedia = document.getElementById("cartoon-media");
+      var elTitle = document.getElementById("cartoon-title");
+      var elClass = document.getElementById("cartoon-class");
+      var elStudent = document.getElementById("cartoon-student");
+      var elDescription = document.getElementById("cartoon-description");
+      var btnNext = document.getElementById("btn-preview-next");
+      var btnToday = document.getElementById("btn-show-today");
+
+      /**
+       * Daily selection seeding (Hong Kong):
+       * 1) Format “today” as YYYY-MM-DD in Asia/Hong_Kong (not the device zone).
+       * 2) Hash that string with a simple deterministic integer hash.
+       * 3) index = hash % CARTOONS.length → same cartoon all day in HK; next day may differ.
+       */
+      function getHongKongYmd(date) {
+        return new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Asia/Hong_Kong",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+        }).format(date || new Date());
+      }
+
+      function formatHongKongReadable(date) {
+        return new Intl.DateTimeFormat("en-US", {
+          timeZone: "Asia/Hong_Kong",
+          weekday: "long",
+          month: "long",
+          day: "numeric",
+          year: "numeric",
+        }).format(date || new Date());
+      }
+
+      function hashDateString(ymd) {
+        var hash = 0;
+        for (var i = 0; i < ymd.length; i++) {
+          hash = (hash * 31 + ymd.charCodeAt(i)) | 0;
+        }
+        return Math.abs(hash);
+      }
+
+      function getTodaysIndex() {
+        if (!CARTOONS.length) return 0;
+        return hashDateString(getHongKongYmd()) % CARTOONS.length;
+      }
+
+      function getActiveIndex() {
+        if (previewIndex === null) return getTodaysIndex();
+        return ((previewIndex % CARTOONS.length) + CARTOONS.length) % CARTOONS.length;
+      }
+
+      function buildAlt(entry) {
+        var base = entry.title || "Economics cartoon";
+        if (entry.description) return base + " — " + entry.description;
+        return base + " by " + (entry.student || "a student");
+      }
+
+      function isPdf(path) {
+        return /\.pdf(?:$|[?#])/i.test(path || "");
+      }
+
+      /* Encode each path segment so spaces/special chars work; keep slashes */
+      function encodePath(path) {
+        return String(path)
+          .split("/")
+          .map(function (part) {
+            return encodeURIComponent(part);
+          })
+          .join("/");
+      }
+
+      function showFallback(entry, src) {
+        var alt = buildAlt(entry || {});
+        var openLink = src
+          ? '<a href="' +
+            encodePath(src) +
+            '" target="_blank" rel="noopener">Open cartoon file</a>'
+          : "";
+        elMedia.innerHTML =
+          '<div class="media-fallback" role="img" aria-label="' +
+          escapeHtml(alt) +
+          '">' +
+          "<p>This cartoon could not be displayed inline.</p>" +
+          openLink +
+          "</div>";
+      }
+
+      function escapeHtml(text) {
+        return String(text)
+          .replace(/&/g, "&amp;")
+          .replace(/"/g, "&quot;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      function renderImage(entry, src) {
+        var img = document.createElement("img");
+        img.alt = buildAlt(entry);
+        img.width = 640;
+        img.height = 400;
+        img.addEventListener("error", function () {
+          showFallback(entry, src);
+        });
+        img.src = encodePath(src);
+        elMedia.innerHTML = "";
+        elMedia.appendChild(img);
+      }
+
+      function renderPdf(entry, src) {
+        var encoded = encodePath(src);
+        var title = escapeHtml(entry.title || "Economics cartoon PDF");
+        var alt = escapeHtml(buildAlt(entry));
+
+        elMedia.innerHTML =
+          '<iframe class="pdf-frame" title="' +
+          title +
+          '" src="' +
+          encoded +
+          '#view=FitH" loading="lazy"></iframe>' +
+          '<div class="pdf-actions">' +
+          '<a href="' +
+          encoded +
+          '" target="_blank" rel="noopener">Open PDF full screen</a>' +
+          "</div>";
+
+        /* Some mobile browsers leave the iframe blank; surface a clear fallback if load fails */
+        var frame = elMedia.querySelector("iframe");
+        if (frame) {
+          frame.setAttribute("aria-label", alt);
+          frame.addEventListener("error", function () {
+            showFallback(entry, src);
+          });
+        }
+      }
+
+      function renderMedia(entry) {
+        var src = entry.image && String(entry.image).trim();
+        if (!src) {
+          showFallback(entry, "");
+          var img = document.createElement("img");
+          img.alt = "Placeholder image: cartoon unavailable. " + buildAlt(entry);
+          img.src = FALLBACK_IMAGE;
+          elMedia.innerHTML = "";
+          elMedia.appendChild(img);
+          return;
+        }
+
+        if (isPdf(src)) {
+          renderPdf(entry, src);
+        } else {
+          renderImage(entry, src);
+        }
+      }
+
+      function render() {
+        if (!CARTOONS.length) {
+          elTitle.textContent = "No cartoons yet";
+          elClass.textContent = "";
+          elStudent.textContent = "";
+          elDescription.textContent =
+            "Add entries to the CARTOONS array in index.html.";
+          showFallback({ title: "No cartoons available" }, "");
+          return;
+        }
+
+        var entry = CARTOONS[getActiveIndex()];
+        var isPreview =
+          previewIndex !== null && previewIndex !== getTodaysIndex();
+
+        elBanner.classList.toggle("is-visible", isPreview);
+        btnToday.disabled = previewIndex === null;
+
+        elTitle.textContent = entry.title || "Untitled cartoon";
+        elClass.textContent = entry.className || "Class TBD";
+        elStudent.textContent = entry.student || "Student TBD";
+        elDescription.textContent = entry.description || "";
+        /* entry.date is intentionally not displayed */
+
+        renderMedia(entry);
+      }
+
+      btnNext.addEventListener("click", function () {
+        previewIndex = (getActiveIndex() + 1) % CARTOONS.length;
+        render();
+      });
+
+      btnToday.addEventListener("click", function () {
+        previewIndex = null;
+        render();
+      });
+
+      elDate.textContent = formatHongKongReadable(new Date()) + " (Hong Kong)";
+      render();
+    })();
+  </script>
+</body>
+</html>
